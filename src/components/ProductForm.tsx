@@ -8,28 +8,30 @@ interface Props {
 }
 
 export default function ProductForm({ product, onSave, onCancel }: Props) {
-  // TODO: Add one useState per field in your Product type. When editing, seed
-  // each state value from `product` so the form is pre-populated.
-  //
-  // Example:
-  // const [title, setTitle] = useState(product?.title ?? '');
-  // const [rating, setRating] = useState(product?.rating ?? 0);
-
+  const [Name, setName] = useState(product?.Name ?? '');
+  const [Role, setRole] = useState(product?.Role ?? '');
+  const [imgsrc, setImgsrc] = useState(product?.imgsrc ?? '');
+  const [Pros, setPros] = useState(product?.Pros ?? '');
+  const [Cons, setCons] = useState(product?.Cons ?? '');
   const [error, setError] = useState<string | null>(null);
 
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     setError(null);
+    if (!Name.trim()) {
+      setError('Name is required');
+      return;
+    }
+    if (!Role.trim()) {
+      setError('Name is required');
+      return;
+    }
+    if (!imgsrc.trim()) {
+      setError('Image URL is required');
+      return;
+    }
 
-    // TODO: Validate required fields, then call onSave with them.
-    //
-    // if (!title.trim()) {
-    //   setError('Title is required');
-    //   return;
-    // }
-    // onSave({ title, rating, ... });
-
-    onSave({});
+    onSave({Name, Role, imgsrc, Pros, Cons});
   }
 
   return (
@@ -38,29 +40,51 @@ export default function ProductForm({ product, onSave, onCancel }: Props) {
       {error && <p className="error">{error}</p>}
 
       <form onSubmit={handleSubmit} style={{ maxWidth: 520 }}>
-        {/* TODO: Add one labeled <input> per field.
+        <label>
+          Name
+          <input
+            type="text"
+            value={Name}
+            onChange={(e) => setName(e.target.value)}
+            required
+          />
+        </label>
 
-            <label>
-              Title
-              <input
-                type="text"
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                required
-              />
-            </label>
+        <label>
+          Role
+          <input
+            type="text"
+            value={Role}
+            onChange={(e) => setRole(e.target.value)}
+          />
+        </label>
 
-            <label>
-              Rating
-              <input
-                type="number"
-                min={0}
-                max={10}
-                value={rating}
-                onChange={(e) => setRating(Number(e.target.value))}
-              />
-            </label>
-        */}
+        <label>
+          Image URL
+          <input
+            type="text"
+            value={imgsrc}
+            onChange={(e) => setImgsrc(e.target.value)}
+          />
+        </label>
+
+        <label>
+          Pros
+          <input
+            type="text"
+            value={Pros}
+            onChange={(e) => setPros(e.target.value)}
+          />
+        </label>
+
+        <label>
+          Cons
+          <input
+            type="text"
+            value={Cons}
+            onChange={(e) => setCons(e.target.value)}
+          />
+        </label>
 
         <div style={{ display: 'flex', gap: 8, marginTop: 12 }}>
           <button className="primary" type="submit">
